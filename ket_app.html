@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KET Part 4 考点训练营</title>
+  <style>
+    :root {
+      --primary: #FFDD00;
+      --primary-dark: #E6C700;
+      --text: #0C0C0D;
+      --text-secondary: #666666;
+      --bg: #FFFFFF;
+      --card-bg: #FAFAFA;
+      --border: #E8E8E8;
+      --success: #52C41A;
+      --error: #FF4D4F;
+      --warning: #FAAD14;
+      --info: #1890FF;
+      --radius: 8px;
+      --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    /* Header */
+    .header {
+      background: var(--primary);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .header-date {
+      font-size: 13px;
+      color: var(--text);
+      opacity: 0.7;
+    }
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      padding-bottom: 80px; /* 为底部导航栏留出空间 */
+      overflow-y: auto;
+    }
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--text);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled {
+      background: #E0E0E0;
+      color: #999;
+      cursor: not-allowed;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 16px; font-size: 14px; }
+    /* Progress */
+    .progress-bar {
+      height: 6px;
+      background: #E0E0E0;
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+    /* Point Item */
+    .point-item {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .point-item:last-child { border-bottom: none; }
+    .point-en {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .point-cn {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .point-sentence {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      padding: 8px;
+      background: #F0F0F0;
+      border-radius: 4px;
+      font-style: italic;
+    }
+    .point-source {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+    /* Exercise */
+    .exercise-q {
+      font-size: 16px;
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+    .exercise-q .blank {
+      display: inline-block;
+      min-width: 60px;
+      border-bottom: 2px solid var(--primary);
+      text-align: center;
+      font-weight: 600;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-btn:hover { border-color: var(--primary); }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #FFFBE6;
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: #F6FFED;
+    }
+    .option-btn.wrong {
+      border-color: var(--error);
+      background: #FFF2F0;
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #E0E0E0;
+      font-size: 13px;
+      font-weight: 600;
+      margin-right: 10px;
+    }
+    .option-btn.correct .option-letter { background: var(--success); color: white; }
+    .option-btn.wrong .option-letter { background: var(--error); color: white; }
+    /* Feedback */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius);
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.correct {
+      background: #F6FFED;
+      border: 1px solid #B7EB8F;
+    }
+    .feedback-box.wrong {
+      background: #FFF2F0;
+      border: 1px solid #FFCCC7;
+    }
+    .feedback-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .feedback-box.correct .feedback-title { color: var(--success); }
+    .feedback-box.wrong .feedback-title { color: var(--error); }
+    .feedback-analysis {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    /* Section Tags */
+    .section-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .tag-learn { background: #E3F2FD; color: #1976D2; }
+    .tag-review { background: #FFF7E6; color: #D46B08; }
+    .tag-done { background: #F6FFED; color: #389E0D; }
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 16px 8px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    /* Review List */
+    .review-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+    .review-info { flex: 1; }
+    .review-title { font-size: 15px; font-weight: 600; }
+    .review-meta { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+    }
+    .empty-icon { font-size: 48px; margin-bottom: 16px; }
+    /* Tab Bar */
+    .tab-bar {
+      display: flex;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 8px 0;
+      position: sticky;
+      bottom: 0;
+    }
+    .tab-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .tab-item.active { color: var(--text); font-weight: 600; }
+    .tab-icon { font-size: 20px; margin-bottom: 4px; }
+    /* Animations */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: slideIn 0.3s ease; }
+    /* Utility */
+    .text-center { text-align: center; }
+    .mt-16 { margin-top: 16px; }
+    .mb-16 { margin-bottom: 16px; }
+    .hidden { display: none !important; }
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-size: 14px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="header-title">📚 KET Part 4 考点训练营</div>
+      <div class="header-date" id="currentDate"></div>
+    </div>
+    <div class="main-content" id="mainContent"></div>
+    <div class="tab-bar">
+      <div class="tab-item active" onclick="switchTab('home')">
+        <div class="tab-icon">🏠</div>
+        <div>今日学习</div>
+      </div>
+      <div class="tab-item" onclick="switchTab('review')">
+        <div class="tab-icon">🔄</div>
+        <div>复习</div>
+      </div>
+      <div class="tab-item" onclick="switchTab('stats')">
+        <div class="tab-icon">📊</div>
+        <div>统计</div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="ket_data.js"></script>
+  <script>
+    // ==================== 数据层 ====================
+    const STORAGE_KEY = 'ket_part4_progress';
+    const REVIEW_INTERVALS = [1, 3, 7]; // 简化版艾宾浩斯：第1/3/7天复习
+
+    function getToday() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function getProgress() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (!data) return { learned: {}, reviews: {}, wrongAnswers: {}, startDate: getToday() };
+      return JSON.parse(data);
+    }
+
+    function saveProgress(progress) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function getDayNumber() {
+      const progress = getProgress();
+      const start = new Date(progress.startDate);
+      const today = new Date(getToday());
+      const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+      return diff + 1;
+    }
+
+    // ==================== 业务逻辑 ====================
+    function getTodayLessons() {
+      const day = getDayNumber();
+      const lessonIndex = (day - 1) * 2;
+      const lessons = [];
+      // 每天只显示2个考点
+      for (let i = 0; i < 2; i++) {
+        const idx = lessonIndex + i;
+        if (idx < KET_DATA.length) {
+          lessons.push(KET_DATA[idx]);
+        }
+      }
+      return lessons;
+    }
+
+    function getTodayReviews() {
+      const progress = getProgress();
+      const today = getToday();
+      const reviews = [];
+      
+      // 检查每个已学考点是否需要今天复习
+      for (const [pointId, learnDate] of Object.entries(progress.learned)) {
+        const point = KET_DATA.find(p => p.id === parseInt(pointId));
+        if (!point) continue;
+        
+        const learnDay = new Date(learnDate);
+        const todayDate = new Date(today);
+        const daysSinceLearn = Math.floor((todayDate - learnDay) / (1000 * 60 * 60 * 24));
+        
+        // 检查是否到了复习时间且还没复习完
+        const reviewCount = progress.reviews[pointId] ? progress.reviews[pointId].length : 0;
+        if (reviewCount < REVIEW_INTERVALS.length) {
+          const nextReviewDay = REVIEW_INTERVALS[reviewCount];
+          if (daysSinceLearn >= nextReviewDay) {
+            reviews.push({
+              point,
+              daysSinceLearn,
+              reviewCount,
+              nextReviewDay
+            });
+          }
+        }
+      }
+      return reviews;
+    }
+
+    function markLearned(pointId) {
+      const progress = getProgress();
+      if (!progress.learned[pointId]) {
+        progress.learned[pointId] = getToday();
+        saveProgress(progress);
+      }
+    }
+
+    function markReviewed(pointId) {
+      const progress = getProgress();
+      if (!progress.reviews[pointId]) {
+        progress.reviews[pointId] = [];
+      }
+      progress.reviews[pointId].push(getToday());
+      saveProgress(progress);
+    }
+
+    function recordWrongAnswer(pointId, exerciseIndex) {
+      const progress = getProgress();
+      const key = `${pointId}_${exerciseIndex}`;
+      if (!progress.wrongAnswers[key]) {
+        progress.wrongAnswers[key] = { pointId, exerciseIndex, count: 0, lastWrong: null };
+      }
+      progress.wrongAnswers[key].count++;
+      progress.wrongAnswers[key].lastWrong = getToday();
+      saveProgress(progress);
+    }
+
+    function getWrongExercises(pointId) {
+      const progress = getProgress();
+      const wrongs = [];
+      for (const [key, data] of Object.entries(progress.wrongAnswers)) {
+        if (data.pointId === pointId) {
+          wrongs.push(data.exerciseIndex);
+        }
+      }
+      return wrongs;
+    }
+
+    // ==================== 页面渲染 ====================
+    let currentTab = 'home';
+    let currentLessonIndex = 0;
+    let currentExerciseIndex = 0;
+    let currentReviewPoint = null;
+    let reviewMode = 'flash'; // flash | exercise
+    let reviewFlashIndex = 0;
+    let reviewExercises = [];
+    let reviewExerciseIndex = 0;
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-item').forEach((item, idx) => {
+        item.classList.toggle('active', ['home', 'review', 'stats'][idx] === tab);
+      });
+      render();
+    }
+
+    function render() {
+      const content = document.getElementById('mainContent');
+      document.getElementById('currentDate').textContent = getToday();
+      
+      if (currentTab === 'home') renderHome(content);
+      else if (currentTab === 'review') renderReview(content);
+      else if (currentTab === 'stats') renderStats(content);
+    }
+
+    function renderHome(container) {
+      const lessons = getTodayLessons();
+      const progress = getProgress();
+      const day = getDayNumber();
+      
+      let html = `
+        <div class="card animate-in">
+          <div class="card-title">📅 第 ${day} 天学习</div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${(Object.keys(progress.learned).length / KET_DATA.length) * 100}%"></div>
+          </div>
+          <div style="font-size: 13px; color: var(--text-secondary);">
+            已学习 ${Object.keys(progress.learned).length} / ${KET_DATA.length} 个考点
+          </div>
+        </div>
+      `;
+
+      if (lessons.length === 0) {
+        html += `
+          <div class="empty-state animate-in">
+            <div class="empty-icon">🎉</div>
+            <div>恭喜！所有考点已学习完毕</div>
+            <div style="margin-top: 8px; font-size: 14px;">去复习页面巩固一下吧</div>
+          </div>
+        `;
+      } else {
+        // 分离待学习和已学习
+        const unlearned = lessons.filter(l => !progress.learned[l.id]);
+        const learned = lessons.filter(l => progress.learned[l.id]);
+        
+        if (unlearned.length > 0) {
+          html += `<div style="font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary);">📖 今日待学习 (${unlearned.length}个)</div>`;
+          unlearned.forEach((lesson, idx) => {
+            html += `
+              <div class="card animate-in" style="animation-delay: ${idx * 0.1}s">
+                <span class="section-tag tag-learn">📖 待学习</span>
+                <div class="card-title">${lesson.title}</div>
+                <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">
+                  ${lesson.points.length} 个固定搭配 · ${lesson.exercises.length} 道练习题
+                </div>
+                <button class="btn btn-primary btn-block" onclick="startLesson(${lesson.id})">
+                  开始学习
+                </button>
+              </div>
+            `;
+          });
+        }
+        
+        if (learned.length > 0) {
+          html += `<div style="font-size: 14px; font-weight: 600; margin: 20px 0 12px; color: var(--text-secondary);">✅ 今日已学习 (${learned.length}个)</div>`;
+          learned.forEach((lesson, idx) => {
+            html += `
+              <div class="card animate-in" style="animation-delay: ${(unlearned.length + idx) * 0.1}s; opacity: 0.7;">
+                <span class="section-tag tag-done">✓ 已学习</span>
+                <div class="card-title">${lesson.title}</div>
+                <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">
+                  ${lesson.points.length} 个固定搭配 · ${lesson.exercises.length} 道练习题
+                </div>
+                <button class="btn btn-outline btn-block" onclick="startLesson(${lesson.id})">
+                  重新学习
+                </button>
+              </div>
+            `;
+          });
+        }
+      }
+      
+      container.innerHTML = html;
+    }
+
+    function renderReview(container) {
+      const reviews = getTodayReviews();
+      
+      let html = `
+        <div class="card animate-in">
+          <div class="card-title">🔄 今日复习</div>
+          <div style="font-size: 14px; color: var(--text-secondary);">
+            根据艾宾浩斯遗忘曲线，今天需要复习 ${reviews.length} 个考点
+          </div>
+        </div>
+      `;
+
+      if (reviews.length === 0) {
+        html += `
+          <div class="empty-state animate-in">
+            <div class="empty-icon">✨</div>
+            <div>今天没有需要复习的内容</div>
+            <div style="margin-top: 8px; font-size: 14px;">去学习新考点吧</div>
+          </div>
+        `;
+      } else {
+        reviews.forEach((item, idx) => {
+          html += `
+            <div class="review-item animate-in" style="animation-delay: ${idx * 0.1}s">
+              <div class="review-info">
+                <div class="review-title">${item.point.title}</div>
+                <div class="review-meta">
+                  学习于 ${item.daysSinceLearn} 天前 · 第 ${item.reviewCount + 1} 次复习
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="startReview(${item.point.id})">
+                开始复习
+              </button>
+            </div>
+          `;
+        });
+      }
+      
+      container.innerHTML = html;
+    }
+
+    function renderStats(container) {
+      const progress = getProgress();
+      const learnedCount = Object.keys(progress.learned).length;
+      const totalReviews = Object.values(progress.reviews).reduce((sum, arr) => sum + arr.length, 0);
+      const wrongCount = Object.keys(progress.wrongAnswers).length;
+      
+      let html = `
+        <div class="stats-grid animate-in">
+          <div class="stat-item">
+            <div class="stat-value">${learnedCount}</div>
+            <div class="stat-label">已学考点</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${totalReviews}</div>
+            <div class="stat-label">复习次数</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${wrongCount}</div>
+            <div class="stat-label">错题数</div>
+          </div>
+        </div>
+        
+        <div class="card animate-in">
+          <div class="card-title">📈 学习进度</div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${(learnedCount / KET_DATA.length) * 100}%"></div>
+          </div>
+          <div style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">
+            ${learnedCount} / ${KET_DATA.length} 考点 (${Math.round((learnedCount / KET_DATA.length) * 100)}%)
+          </div>
+        </div>
+      `;
+
+      // 错题列表（分页）
+      if (wrongCount > 0) {
+        const pageSize = 5;
+        const wrongEntries = Object.entries(progress.wrongAnswers);
+        const totalPages = Math.ceil(wrongEntries.length / pageSize);
+        const currentPage = window._wrongPage || 1;
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+        const pageData = wrongEntries.slice(start, end);
+        
+        html += `<div class="card animate-in"><div class="card-title">❌ 错题本 (${wrongCount}题)</div>`;
+        
+        pageData.forEach(([key, data]) => {
+          const point = KET_DATA.find(p => p.id === data.pointId);
+          if (point) {
+            const ex = point.exercises[data.exerciseIndex];
+            const letters = ['A', 'B', 'C'];
+            const correctLetter = letters[ex.answer];
+            const correctOption = ex.options[ex.answer];
+            // 通过 pointIndex 直接获取对应知识点
+            const relatedPoint = point.points[ex.pointIndex] || point.points[0];
+            
+            html += `
+              <div style="padding: 16px; border-bottom: 1px solid var(--border); background: #FFF7F2; border-radius: 8px; margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <div style="font-size: 14px; font-weight: 600; color: var(--text);">${point.title}</div>
+                  <div style="font-size: 12px; color: var(--error); background: #FFF2F0; padding: 2px 8px; border-radius: 4px;">错了 ${data.count} 次</div>
+                </div>
+                
+                <div style="font-size: 15px; margin-bottom: 12px; line-height: 1.8; background: white; padding: 12px; border-radius: 6px; border: 1px solid var(--border);">
+                  ${ex.q.replace('____', `<span style="color: var(--error); font-weight: 700; border-bottom: 2px solid var(--error);">____</span>`)}
+                </div>
+                
+                <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+                  ${ex.options.map((opt, i) => `
+                    <div style="padding: 6px 12px; border-radius: 6px; font-size: 14px; ${i === ex.answer ? 'background: #F6FFED; border: 1px solid #B7EB8F; color: #389E0D; font-weight: 600;' : 'background: #F5F5F5; color: #666;'}">
+                      ${letters[i]}. ${opt}
+                    </div>
+                  `).join('')}
+                </div>
+                
+                <div style="background: white; padding: 12px; border-radius: 6px; border-left: 3px solid var(--primary);">
+                  <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 6px;">
+                    <strong>正确答案：</strong><span style="color: #389E0D; font-weight: 600;">${correctLetter}. ${correctOption}</span>
+                  </div>
+                  <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 6px;">
+                    <strong>知识点：</strong>${relatedPoint.en} — ${relatedPoint.cn}
+                  </div>
+                  <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                    <strong>解析：</strong>${ex.analysis}
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        });
+        
+        // 分页控件
+        if (totalPages > 1) {
+          html += `<div style="display: flex; justify-content: center; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">`;
+          if (currentPage > 1) {
+            html += `<button class="btn btn-outline btn-sm" onclick="window._wrongPage=${currentPage-1}; renderStats(document.getElementById('mainContent'));">上一页</button>`;
+          }
+          html += `<span style="padding: 8px 16px; font-size: 14px; color: var(--text-secondary);">${currentPage} / ${totalPages}</span>`;
+          if (currentPage < totalPages) {
+            html += `<button class="btn btn-outline btn-sm" onclick="window._wrongPage=${currentPage+1}; renderStats(document.getElementById('mainContent'));">下一页</button>`;
+          }
+          html += `</div>`;
+        }
+        
+        html += `</div>`;
+      }
+      
+      container.innerHTML = html;
+    }
+
+    // ==================== 学习流程 ====================
+    function startLesson(pointId) {
+      const point = KET_DATA.find(p => p.id === pointId);
+      if (!point) return;
+      
+      currentLessonIndex = pointId;
+      currentExerciseIndex = 0;
+      renderLesson(point);
+    }
+
+    function renderLesson(point) {
+      const content = document.getElementById('mainContent');
+      
+      let html = `
+        <div class="card animate-in">
+          <span class="section-tag tag-learn">📖 学习模式</span>
+          <div class="card-title">${point.title}</div>
+          <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">
+            先学习 ${point.points.length} 个固定搭配，然后完成 ${point.exercises.length} 道练习题
+          </div>
+        </div>
+        
+        <div class="card animate-in">
+          <div class="card-title">📚 知识点</div>
+      `;
+      
+      point.points.forEach((p, idx) => {
+        html += `
+          <div class="point-item">
+            <div class="point-en">${p.en}</div>
+            <div class="point-cn">${p.cn}</div>
+            <div class="point-sentence">${p.sentence}</div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">${p.sentenceCn}</div>
+            <div class="point-source">📖 ${p.source}</div>
+          </div>
+        `;
+      });
+      
+      html += `
+        </div>
+        <button class="btn btn-primary btn-block animate-in" onclick="startExercise(${point.id})">
+          开始练习 →
+        </button>
+      `;
+      
+      content.innerHTML = html;
+    }
+
+    // ==================== 练习流程 ====================
+    function startExercise(pointId) {
+      const point = KET_DATA.find(p => p.id === pointId);
+      if (!point) return;
+      
+      currentLessonIndex = pointId;
+      currentExerciseIndex = 0;
+      // 初始化答题记录数组
+      window._exerciseAnswers = new Array(point.exercises.length).fill(null);
+      renderExercise(point, 0);
+    }
+
+    function renderExercise(point, index) {
+      const content = document.getElementById('mainContent');
+      const ex = point.exercises[index];
+      const letters = ['A', 'B', 'C'];
+      const prevAnswer = window._exerciseAnswers ? window._exerciseAnswers[index] : null;
+      
+      let html = `
+        <div class="card animate-in">
+          <span class="section-tag tag-learn">✍️ 练习模式</span>
+          <div class="card-title">${point.title}</div>
+          <div style="font-size: 14px; color: var(--text-secondary);">
+            第 ${index + 1} / ${point.exercises.length} 题
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${((index + 1) / point.exercises.length) * 100}%"></div>
+          </div>
+        </div>
+        
+        <div class="card animate-in">
+          <div class="exercise-q">
+            ${ex.q.replace('____', '<span class="blank" id="blank">____</span>')}
+          </div>
+          <div id="options">
+      `;
+      
+      ex.options.forEach((opt, i) => {
+        let btnClass = 'option-btn';
+        let disabled = '';
+        // 如果已经答过这道题，显示之前的选择状态
+        if (prevAnswer !== null) {
+          disabled = 'style="pointer-events: none;"';
+          if (i === ex.answer) {
+            btnClass += ' correct';
+          } else if (i === prevAnswer && prevAnswer !== ex.answer) {
+            btnClass += ' wrong';
+          }
+        }
+        html += `
+          <button class="${btnClass}" onclick="selectOption(${point.id}, ${index}, ${i})" data-index="${i}" ${disabled}>
+            <span class="option-letter">${letters[i]}</span>
+            ${opt}
+          </button>
+        `;
+      });
+      
+      html += `
+          </div>
+          <div class="feedback-box ${prevAnswer !== null ? 'show ' + (prevAnswer === ex.answer ? 'correct' : 'wrong') : ''}" id="feedback">
+      `;
+      
+      // 如果已经答过，显示之前的反馈
+      if (prevAnswer !== null) {
+        const isCorrect = prevAnswer === ex.answer;
+        html += `
+            <div class="feedback-title">${isCorrect ? '✅ 回答正确！' : '❌ 回答错误'}</div>
+            <div class="feedback-analysis">
+              <strong>正确答案：${letters[ex.answer]}. ${ex.options[ex.answer]}</strong><br><br>
+              ${ex.analysis}
+            </div>
+        `;
+      }
+      
+      html += `
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 16px;">
+            <button class="btn btn-outline" style="flex: 1;" onclick="prevExercise(${point.id}, ${index})" ${index === 0 ? 'disabled' : ''}>
+              ← 上一题
+            </button>
+            <button class="btn btn-primary ${prevAnswer === null ? 'hidden' : ''}" style="flex: 1;" id="nextBtn" onclick="nextExercise(${point.id}, ${index})">
+              ${index === point.exercises.length - 1 ? '完成练习' : '下一题 →'}
+            </button>
+          </div>
+        </div>
+      `;
+      
+      content.innerHTML = html;
+      
+      // 如果已经答过，更新填空显示
+      if (prevAnswer !== null) {
+        document.getElementById('blank').textContent = ex.options[ex.answer];
+      }
+    }
+
+    function prevExercise(pointId, currentIndex) {
+      if (currentIndex > 0) {
+        const point = KET_DATA.find(p => p.id === pointId);
+        renderExercise(point, currentIndex - 1);
+      }
+    }
+
+    function selectOption(pointId, exIndex, optIndex) {
+      const point = KET_DATA.find(p => p.id === pointId);
+      const ex = point.exercises[exIndex];
+      const isCorrect = optIndex === ex.answer;
+      const letters = ['A', 'B', 'C'];
+      
+      // 记录答案
+      if (!window._exerciseAnswers) {
+        window._exerciseAnswers = new Array(point.exercises.length).fill(null);
+      }
+      window._exerciseAnswers[exIndex] = optIndex;
+      
+      // 更新选项样式
+      document.querySelectorAll('.option-btn').forEach((btn, i) => {
+        btn.classList.remove('selected', 'correct', 'wrong');
+        if (i === ex.answer) {
+          btn.classList.add('correct');
+        } else if (i === optIndex && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+      
+      // 更新填空显示
+      document.getElementById('blank').textContent = ex.options[ex.answer];
+      
+      // 显示反馈
+      const feedback = document.getElementById('feedback');
+      feedback.className = `feedback-box show ${isCorrect ? 'correct' : 'wrong'}`;
+      feedback.innerHTML = `
+        <div class="feedback-title">${isCorrect ? '✅ 回答正确！' : '❌ 回答错误'}</div>
+        <div class="feedback-analysis">
+          <strong>正确答案：${letters[ex.answer]}. ${ex.options[ex.answer]}</strong><br><br>
+          ${ex.analysis}
+        </div>
+      `;
+      
+      // 记录错题
+      if (!isCorrect) {
+        recordWrongAnswer(pointId, exIndex);
+      }
+      
+      // 显示下一题按钮
+      document.getElementById('nextBtn').classList.remove('hidden');
+      
+      // 禁用选项
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.style.pointerEvents = 'none';
+      });
+    }
+
+    function nextExercise(pointId, currentIndex) {
+      const point = KET_DATA.find(p => p.id === pointId);
+      if (currentIndex < point.exercises.length - 1) {
+        renderExercise(point, currentIndex + 1);
+      } else {
+        // 完成练习
+        markLearned(pointId);
+        showToast('🎉 练习完成！已标记为已学习');
+        setTimeout(() => {
+          switchTab('home');
+        }, 1500);
+      }
+    }
+
+    // ==================== 复习流程 ====================
+    function startReview(pointId) {
+      const point = KET_DATA.find(p => p.id === pointId);
+      if (!point) return;
+      
+      currentReviewPoint = point;
+      reviewMode = 'flash';
+      reviewFlashIndex = 0;
+      
+      // 准备复习题目：优先错题，无错题则随机抽3道
+      const wrongs = getWrongExercises(pointId);
+      if (wrongs.length > 0) {
+        reviewExercises = wrongs.map(i => point.exercises[i]);
+      } else {
+        // 随机抽3道
+        const indices = [...Array(point.exercises.length).keys()];
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        reviewExercises = indices.slice(0, 3).map(i => point.exercises[i]);
+      }
+      reviewExerciseIndex = 0;
+      
+      renderReviewFlash(point, 0);
+    }
+
+    function renderReviewFlash(point, index) {
+      const content = document.getElementById('mainContent');
+      const p = point.points[index];
+      
+      let html = `
+        <div class="card animate-in">
+          <span class="section-tag tag-review">🔄 复习模式</span>
+          <div class="card-title">${point.title}</div>
+          <div style="font-size: 14px; color: var(--text-secondary);">
+            词组快闪 ${index + 1} / ${point.points.length}
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${((index + 1) / point.points.length) * 100}%"></div>
+          </div>
+        </div>
+        
+        <div class="card animate-in" style="text-align: center; padding: 40px 20px;">
+          <div style="font-size: 28px; font-weight: 700; margin-bottom: 16px;">${p.en}</div>
+          <div style="font-size: 18px; color: var(--text-secondary);">${p.cn}</div>
+        </div>
+        
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-outline" style="flex: 1;" onclick="prevFlash(${point.id}, ${index})" ${index === 0 ? 'disabled' : ''}>
+            ← 上一个
+          </button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="nextFlash(${point.id}, ${index})">
+            ${index === point.points.length - 1 ? '开始做题 →' : '下一个 →'}
+          </button>
+        </div>
+      `;
+      
+      content.innerHTML = html;
+    }
+
+    function prevFlash(pointId, index) {
+      if (index > 0) {
+        const point = KET_DATA.find(p => p.id === pointId);
+        renderReviewFlash(point, index - 1);
+      }
+    }
+
+    function nextFlash(pointId, index) {
+      const point = KET_DATA.find(p => p.id === pointId);
+      if (index < point.points.length - 1) {
+        renderReviewFlash(point, index + 1);
+      } else {
+        // 进入做题模式
+        reviewMode = 'exercise';
+        renderReviewExercise(point, 0);
+      }
+    }
+
+    function renderReviewExercise(point, index) {
+      const content = document.getElementById('mainContent');
+      const ex = reviewExercises[index];
+      const letters = ['A', 'B', 'C'];
+      
+      let html = `
+        <div class="card animate-in">
+          <span class="section-tag tag-review">🔄 复习检测</span>
+          <div class="card-title">${point.title}</div>
+          <div style="font-size: 14px; color: var(--text-secondary);">
+            第 ${index + 1} / ${reviewExercises.length} 题
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${((index + 1) / reviewExercises.length) * 100}%"></div>
+          </div>
+        </div>
+        
+        <div class="card animate-in">
+          <div class="exercise-q">
+            ${ex.q.replace('____', '<span class="blank" id="blank">____</span>')}
+          </div>
+          <div id="options">
+      `;
+      
+      ex.options.forEach((opt, i) => {
+        html += `
+          <button class="option-btn" onclick="selectReviewOption(${point.id}, ${index}, ${i})" data-index="${i}">
+            <span class="option-letter">${letters[i]}</span>
+            ${opt}
+          </button>
+        `;
+      });
+      
+      html += `
+          </div>
+          <div class="feedback-box" id="feedback"></div>
+          <button class="btn btn-primary btn-block mt-16 hidden" id="nextBtn" onclick="nextReviewExercise(${point.id}, ${index})">
+            ${index === reviewExercises.length - 1 ? '完成复习' : '下一题'}
+          </button>
+        </div>
+      `;
+      
+      content.innerHTML = html;
+    }
+
+    function selectReviewOption(pointId, exIndex, optIndex) {
+      const point = KET_DATA.find(p => p.id === pointId);
+      const ex = reviewExercises[exIndex];
+      const isCorrect = optIndex === ex.answer;
+      const letters = ['A', 'B', 'C'];
+      
+      document.querySelectorAll('.option-btn').forEach((btn, i) => {
+        btn.classList.remove('selected', 'correct', 'wrong');
+        if (i === ex.answer) {
+          btn.classList.add('correct');
+        } else if (i === optIndex && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+      
+      document.getElementById('blank').textContent = ex.options[ex.answer];
+      
+      const feedback = document.getElementById('feedback');
+      feedback.className = `feedback-box show ${isCorrect ? 'correct' : 'wrong'}`;
+      feedback.innerHTML = `
+        <div class="feedback-title">${isCorrect ? '✅ 回答正确！' : '❌ 回答错误'}</div>
+        <div class="feedback-analysis">
+          <strong>正确答案：${letters[ex.answer]}. ${ex.options[ex.answer]}</strong><br><br>
+          ${ex.analysis}
+        </div>
+      `;
+      
+      if (!isCorrect) {
+        // 找到原始题目索引并记录
+        const originalIndex = point.exercises.findIndex(e => e.q === ex.q);
+        if (originalIndex !== -1) {
+          recordWrongAnswer(pointId, originalIndex);
+        }
+      }
+      
+      document.getElementById('nextBtn').classList.remove('hidden');
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.style.pointerEvents = 'none';
+      });
+    }
+
+    function nextReviewExercise(pointId, currentIndex) {
+      if (currentIndex < reviewExercises.length - 1) {
+        const point = KET_DATA.find(p => p.id === pointId);
+        renderReviewExercise(point, currentIndex + 1);
+      } else {
+        // 完成复习
+        markReviewed(pointId);
+        showToast('🎉 复习完成！');
+        setTimeout(() => {
+          switchTab('review');
+        }, 1500);
+      }
+    }
+
+    // ==================== 工具函数 ====================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // 初始化
+    render();
+  </script>
+</body>
+</html>
